@@ -87,5 +87,4 @@ Encoding: UTF-8
 LazyData: true
 Additional_repositories: https://inla.r-inla-download.org/R/testing
 Language: en-GB
-KeepSource: no
 Config/roxygen2/version: 8.0.0

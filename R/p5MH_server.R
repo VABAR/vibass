@@ -12,9 +12,6 @@
 # Load data
 data <- data.frame(MMs = c(20, 22, 24), red = c(5, 8, 9))
 
-values <-  reactiveValues(theta_sim = NA, accepted = NA, density = NA, LL = NA,
-  UL = NA)
-
 # Add colours
 #cols <- rbind(cols, c("IS posterior", "black", "#000000"))
 cols2MH <- cols
@@ -24,6 +21,14 @@ cols2MH[4, ] <- c("posterior_MH", "firebrick1", "#FF3030")
 
 
 p5MH_server <- function(input, output, session) {
+
+  values <- reactiveValues(
+    theta_sim = NA,
+    accepted = NA,
+    density = NA,
+    LL = NA,
+    UL = NA
+  )
 
 
   # Run simulations
