@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">vibass</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.4.9001</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.4.9002</span>
       </span>
     </div>
 
@@ -47,7 +47,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li>
       <a href="../articles/p1.html">Practical 1: Binary data</a>
     </li>
@@ -241,7 +241,7 @@ fitting very similar to that for fitting non-Bayesian models using
 install it in the usual way from CRAN.</p>
 <p>The package must be loaded into R:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">R2BayesX</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://codeberg.org/nikum/R2BayesX/" class="external-link">R2BayesX</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; Loading required package: BayesXsrc</span></span>
 <span><span class="co">#&gt; Loading required package: colorspace</span></span>
 <span><span class="co">#&gt; Loading required package: mgcv</span></span>
@@ -327,8 +327,8 @@ probability of an article being fake or not?</p>
 <span><span class="co">#&gt; title_words       0.1145  0.0592 -0.0072  0.1139  0.2261</span></span>
 <span><span class="co">#&gt; negative          0.3242  0.1629  0.0220  0.3186  0.6485</span></span>
 <span><span class="co">#&gt;  </span></span>
-<span><span class="co">#&gt; N = 150  burnin = 5000  method = MCMC  family = binomial  </span></span>
-<span><span class="co">#&gt; iterations = 15000  step = 10</span></span>
+<span><span class="co">#&gt; N = 150  burnin = 5000  DIC = 177.9007  pd = 4.187244  </span></span>
+<span><span class="co">#&gt; method = MCMC  family = binomial  iterations = 15000  step = 10</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint</a></span><span class="op">(</span><span class="va">bayesx.output</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                          2.5%      97.5%</span></span>
 <span><span class="co">#&gt; (Intercept)      -4.553338750 -1.3992430</span></span>
@@ -535,8 +535,8 @@ the rate of complaints?</p>
 <span><span class="co">#&gt; genderM      0.1449  0.2098 -0.2469  0.1447  0.5755</span></span>
 <span><span class="co">#&gt; revenue      0.0023  0.0028 -0.0029  0.0023  0.0079</span></span>
 <span><span class="co">#&gt;  </span></span>
-<span><span class="co">#&gt; N = 44  burnin = 2000  method = MCMC  family = poisson  </span></span>
-<span><span class="co">#&gt; iterations = 12000  step = 10</span></span></code></pre></div>
+<span><span class="co">#&gt; N = 44  burnin = 2000  DIC = -83.46052  pd = 3.938923  </span></span>
+<span><span class="co">#&gt; method = MCMC  family = poisson  iterations = 12000  step = 10</span></span></code></pre></div>
 </details>
 </li>
 <li>
@@ -629,7 +629,7 @@ How do the model fits compare?</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer>

@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">vibass</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.4.9001</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.4.9002</span>
       </span>
     </div>
 
@@ -47,7 +47,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li>
       <a href="../articles/p1.html">Practical 1: Binary data</a>
     </li>
@@ -539,6 +539,9 @@ the joint density is the product of the marginal densities. In our case,
 the graphic of the likelihood function of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mspace width="0.167em"></mspace><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mu,\, \sigma^2)</annotation></semantics></math>
 will be</p>
+<pre><code><span><span class="co">#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula</span></span>
+<span><span class="co">#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula</span></span>
+<span><span class="co">#&gt; Warning in .local(x, ...): No method asJSON S3 class: formula</span></span></code></pre>
 <iframe src="like_surf.html" width="100%" height="400" id="igraph" scrolling="no" seamless="seamless" frameborder="0">
 </iframe>
 </div>
@@ -605,7 +608,7 @@ VIBASS is less than
 are
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0000</mn><mo>,</mo><mn>0.0006</mn><mo>,</mo><mn>0.9916</mn><mo>,</mo><mn>1.0000</mn><mo>,</mo><mrow><mtext mathvariant="normal">and </mtext><mspace width="0.333em"></mspace></mrow><mn>1.0000</mn></mrow><annotation encoding="application/x-tex">0.0000, 0.0006, 0.9916, 1.0000, \text{and } 1.0000</annotation></semantics></math>,
 respectively.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ny</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">hwomen</span><span class="op">$</span><span class="va">height</span><span class="op">)</span></span>
 <span><span class="va">ybar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">hwomen</span><span class="op">$</span><span class="va">height</span><span class="op">)</span></span>
 <span><span class="va">s2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">(</span><span class="va">hwomen</span><span class="op">$</span><span class="va">height</span> <span class="op">-</span> <span class="va">ybar</span><span class="op">)</span> <span class="op">**</span> <span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">ny</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -619,7 +622,7 @@ respectively.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">pt</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.50</span>, <span class="fl">1.60</span>, <span class="fl">1.70</span>, <span class="fl">1.80</span>, <span class="fl">1.90</span><span class="op">)</span> <span class="op">-</span> <span class="va">post_mu</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span> <span class="op">/</span> <span class="va">post_mu</span><span class="op">$</span><span class="va">scale</span>, <span class="va">ny</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 1.669533e-08 5.718022e-04 9.916131e-01 9.999999e-01 1.000000e+00</span></span></code></pre></div>
 <p>The graphics of that posterior density is</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html" class="external-link">curve</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">dt</a></span><span class="op">(</span><span class="op">(</span><span class="va">x</span> <span class="op">-</span> <span class="va">post_mu</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span> <span class="op">/</span> <span class="va">post_mu</span><span class="op">$</span><span class="va">scale</span>, <span class="va">ny</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="va">post_mu</span><span class="op">$</span><span class="va">scale</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">mu</span><span class="op">)</span><span class="op">)</span>, ylab <span class="op">=</span> <span class="st">"density"</span>,</span>
@@ -653,7 +656,7 @@ is a random sample from
 <p>Next we show the approximate graph and some posterior characteristics
 of the posterior
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>∣</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi(\sigma^2 \mid \mathcal D)</annotation></semantics></math>.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">40</span>, <span class="fl">0.001</span><span class="op">)</span></span>
 <span><span class="va">simuchi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Chisquare.html" class="external-link">rchisq</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">ny</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">simu.sigma</span> <span class="op">&lt;-</span> <span class="fl">0.045598</span> <span class="op">/</span> <span class="va">simuchi</span> </span>
@@ -664,7 +667,7 @@ of the posterior
 <span>  main <span class="op">=</span> <span class="cn">NULL</span>, ylab <span class="op">=</span> <span class="st">"density"</span>, xlab <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="va">sigma2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="p2normal_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="70%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">simu.sigma</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. </span></span>
@@ -694,7 +697,7 @@ the basic concepts that we have learned in the previous theoretical
 session and that we have been practising in this session.</p>
 <p><strong>Exercise</strong></p>
 <p>We focus now on the height of the VIBASS men participants.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hmen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>height <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.92</span>, <span class="fl">1.82</span>, <span class="fl">1.69</span>, <span class="fl">1.75</span>, <span class="fl">1.72</span>, <span class="fl">1.71</span>, <span class="fl">1.73</span>, <span class="fl">1.69</span>, <span class="fl">1.70</span>, <span class="fl">1.78</span>, <span class="fl">1.88</span>, <span class="fl">1.82</span>, <span class="fl">1.86</span>, <span class="fl">1.65</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <ol style="list-style-type: decimal">
 <li>
@@ -731,7 +734,7 @@ and to
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer>

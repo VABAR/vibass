@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">vibass</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.4.9001</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.4.9002</span>
       </span>
     </div>
 
@@ -47,7 +47,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu">
+  <ul class="dropdown-menu">
 <li>
       <a href="../articles/p1.html">Practical 1: Binary data</a>
     </li>
@@ -201,7 +201,7 @@ and include <code>IQ</code>, <code>GS</code>, <code>SES</code> and
 easily be fit with <code>BayesX</code> (using the <code>R2BayesX</code>
 package) as follows:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st">"R2BayesX"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://codeberg.org/nikum/R2BayesX/" class="external-link">"R2BayesX"</a></span><span class="op">)</span></span>
 <span><span class="va">m1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/R2BayesX/man/bayesx.html" class="external-link">bayesx</a></span><span class="op">(</span><span class="va">lang</span> <span class="op">~</span> <span class="va">IQ</span> <span class="op">+</span> <span class="va">GS</span> <span class="op">+</span>  <span class="va">SES</span> <span class="op">+</span> <span class="va">COMB</span>, data <span class="op">=</span> <span class="va">nlschools</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">m1</span><span class="op">)</span></span></code></pre></div>
@@ -222,8 +222,8 @@ package) as follows:</p>
 <span><span class="co">##           Mean      Sd    2.5%     50% 97.5%</span></span>
 <span><span class="co">## Sigma2 48.0652  1.4518 45.2863 48.0170 51.07</span></span>
 <span><span class="co">##  </span></span>
-<span><span class="co">## N = 2287  burnin = 2000  method = MCMC  family = gaussian  </span></span>
-<span><span class="co">## iterations = 12000  step = 10</span></span></code></pre>
+<span><span class="co">## N = 2287  burnin = 2000  DIC = 15353.06  pd = 6.016934  </span></span>
+<span><span class="co">## method = MCMC  family = gaussian  iterations = 12000  step = 10</span></span></code></pre>
 <p>Note that the previous model only includes fixed effects. The data
 set includes <code>class</code> as the class ID to which each student
 belongs. Class effects can have an impact on the performance of the
@@ -275,8 +275,8 @@ explored by means of boxplots:</p>
 <span><span class="co">##           Mean      Sd    2.5%     50%  97.5%</span></span>
 <span><span class="co">## Sigma2 40.0422  1.1947 37.7744 40.0373 42.308</span></span>
 <span><span class="co">##  </span></span>
-<span><span class="co">## N = 2287  burnin = 2000  method = MCMC  family = gaussian  </span></span>
-<span><span class="co">## iterations = 12000  step = 10</span></span></code></pre>
+<span><span class="co">## N = 2287  burnin = 2000  DIC = 15031.75  pd = 103.9903  </span></span>
+<span><span class="co">## method = MCMC  family = gaussian  iterations = 12000  step = 10</span></span></code></pre>
 <p>You can compare this Bayesian fit with a non-Bayesian analysis, this
 time making use of the <code><a href="https://rdrr.io/pkg/lme4/man/lmer.html" class="external-link">lmer()</a></code> function in the package
 <code>lme4</code> (here, <code>lme</code> means <em>linear mixed
@@ -495,8 +495,8 @@ code:</p>
 <span><span class="co">## (Intercept) -0.6463  0.0906 -0.8189 -0.6458 -0.4542</span></span>
 <span><span class="co">## NWPROP74     1.8710  0.2206  1.4250  1.8681  2.3064</span></span>
 <span><span class="co">##  </span></span>
-<span><span class="co">## N = 100  burnin = 2000  method = MCMC  family = poisson  </span></span>
-<span><span class="co">## iterations = 12000  step = 10</span></span></code></pre>
+<span><span class="co">## N = 100  burnin = 2000  DIC = -1768.26  pd = 1.914403  </span></span>
+<span><span class="co">## method = MCMC  family = poisson  iterations = 12000  step = 10</span></span></code></pre>
 <p>Random effects can also be included to account for intrinsic
 differences between the counties:</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
@@ -527,8 +527,8 @@ differences between the counties:</p>
 <span><span class="co">##             Mean     Sd   2.5%    50%  97.5%    Min    Max</span></span>
 <span><span class="co">## sx(ID):re 0.0571 0.0298 0.0059 0.0551 0.1210 0.0012 0.1709</span></span>
 <span><span class="co">##  </span></span>
-<span><span class="co">## N = 100  burnin = 2000  method = MCMC  family = poisson  </span></span>
-<span><span class="co">## iterations = 12000  step = 10</span></span></code></pre>
+<span><span class="co">## N = 100  burnin = 2000  DIC = -1780.873  pd = 24.36824  </span></span>
+<span><span class="co">## method = MCMC  family = poisson  iterations = 12000  step = 10</span></span></code></pre>
 <p>We can see the fitted relationship with <code>NWPROP74</code>:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x.predict</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,length<span class="op">=</span><span class="fl">1000</span><span class="op">)</span></span>
@@ -565,8 +565,8 @@ it:</p>
 <span><span class="co">##             Mean     Sd   2.5%    50%  97.5%    Min    Max</span></span>
 <span><span class="co">## sx(ID):re 0.1743 0.0530 0.0914 0.1680 0.2973 0.0454 0.3867</span></span>
 <span><span class="co">##  </span></span>
-<span><span class="co">## N = 100  burnin = 2000  method = MCMC  family = poisson  </span></span>
-<span><span class="co">## iterations = 12000  step = 10</span></span></code></pre>
+<span><span class="co">## N = 100  burnin = 2000  DIC = -1757.88  pd = 42.99395  </span></span>
+<span><span class="co">## method = MCMC  family = poisson  iterations = 12000  step = 10</span></span></code></pre>
 <p>Now, notice the decrease in the estimate of the precision of the
 random effects (i.e., the variance increases). This means that values of
 the random effects are now larger than in the previous case as the
@@ -618,7 +618,7 @@ non-MCMC package <code>INLA</code>.</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer>
