@@ -49,6 +49,47 @@ jobs:
           use-public-rspm: true
           extra-repositories: "https://inla.r-inla-download.org/R/testing"
 
+      #####################################################################
+      # TEMPORARY WORKAROUND — REMOVE THIS WHOLE BLOCK (this comment and
+      # the "Pre-install rstanarm binary" step below) once fixed upstream.
+      #
+      # Problem: on the devel leg, Posit Package Manager (P3M) provides no
+      # binaries for R-devel (its R 4.7 binary repo returns 404), so pak
+      # compiles all dependencies from source. rstanarm 2.32.2 (pulled in
+      # via bayesrules) then fails to compile: RcppEigen 0.5.0.1-1 ships
+      # Eigen 5, which requires a packetSegment() method that
+      # StanHeaders 2.39.2's stan::math::Holder does not implement
+      # (stan-dev/rstan#1204; fix pending in stan-dev/rstan#1205 /
+      # Stan Math >= 5.4 — note the fix lands in StanHeaders, not in
+      # RcppEigen itself).
+      #
+      # Workaround: pre-install P3M's *binary* of rstanarm 2.32.2 built
+      # for R 4.6 (release). P3M chooses source vs binary by User-Agent,
+      # so we request it with a release-R UA. pak runs with upgrade: FALSE
+      # and keeps this install instead of compiling rstanarm.
+      #
+      # Pinned versions (update if they move): rstanarm 2.32.2 (URL),
+      # R 4.6.2 (User-Agent), RcppEigen 0.5.0.1-1 + StanHeaders 2.39.2
+      # (the incompatible pair), ubuntu 26.04 "resolute" (URL path).
+      #
+      # Remove when: rstanarm compiles from source again on devel, i.e.
+      # once StanHeaders implements packetSegment() for Eigen 5
+      # (RcppEigen >= 0.5.0.1-1). Estimated Q1-Q2 2027 (roughly Feb-Apr
+      # 2027, around the R 4.7.0 release) — low confidence; track
+      # stan-dev/rstan#1204 and #1205 and re-test by deleting this block.
+      # If rstanarm itself needs a new release (unmaintained since
+      # 2025-09-30), the date is uncertain.
+      #####################################################################
+      - name: Pre-install rstanarm binary (TEMPORARY — remove with the comment block above)
+        if: matrix.config.r == 'devel'
+        shell: bash
+        run: |
+          mkdir -p "$R_LIBS_USER"
+          curl -fsSL -H "User-Agent: R/4.6.2 R (4.6.2 x86_64-pc-linux-gnu x86_64 linux-gnu)" \
+            -o /tmp/rstanarm.tar.gz \
+            https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/rstanarm_2.32.2.tar.gz
+          R CMD INSTALL --library="$R_LIBS_USER" /tmp/rstanarm.tar.gz
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           dependencies: '"all"'
